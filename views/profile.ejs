@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Well Spring Hospital</title>
+    <link rel="icon" type="image/png" href="/images/imggg.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Shared Styles from Index (Minimal Version) */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --border-color: #e2e8f0;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.75rem;
+            --radius-lg: 1.25rem;
+            --nav-height: 80px;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-surface-alt: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-color: #60a5fa;
+            --primary-hover: #3b82f6;
+            --danger-color: #f87171;
+            --danger-hover: #ef4444;
+            --border-color: #334155;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            --gradient-1: linear-gradient(135deg, #60a5fa, #22d3ee);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            padding-top: var(--nav-height);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-surface-alt);
+        }
+
+        .theme-toggle {
+            background: var(--bg-surface-alt);
+            border: none;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+            background-color: var(--border-color);
+            transform: rotate(15deg);
+        }
+
+        /* Profile Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* Personal Details Side */
+        .profile-sidebar {
+            position: sticky;
+            top: calc(var(--nav-height) + 2rem);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .avatar-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-surface-alt);
+            border: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .user-field {
+            background-color: var(--bg-main);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .user-field label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            margin-top: 0;
+        }
+
+        .user-field p {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        /* Appointments Area */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background-color: var(--bg-surface-alt);
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.25rem 1rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            text-align: left;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pending {
+            background-color: rgba(234, 179, 8, 0.15);
+            color: #eab308;
+        }
+
+        .status-confirmed {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">
+            <i class="fas fa-hospital-user"></i> <span>Well Spring</span>
+        </a>
+
+        <nav class="nav-links">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="/" class="btn btn-outline" style="padding: 0.5rem 1rem;">
+                <i class="fas fa-home"></i> Home
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Sidebar: User Info -->
+        <div class="profile-sidebar">
+            <div class="card" style="text-align: center;">
+                <div class="avatar-wrap">
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                    <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0;">
+                        <%= user.name || user.username %>
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem;">Patient Account</p>
+                </div>
+
+                <a href="/logout" class="btn btn-danger"
+                    style="width: 100%; justify-content: center; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </a>
+            </div>
+
+            <div class="card">
+                <h3
+                    style="font-size: 1.1rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-top: 0;">
+                    Account Details</h3>
+
+                <% if (user.name) { %>
+                    <div class="user-field">
+                        <label>Full Name</label>
+                        <p>
+                            <%= user.name %>
+                        </p>
+                    </div>
+                    <% } %>
+
+                        <div class="user-field">
+                            <label>Username</label>
+                            <p>@<%= user.username %>
+                            </p>
+                        </div>
+                        <div class="user-field">
+                            <label>Email Address</label>
+                            <p>
+                                <%= user.email || 'Not Provided' %>
+                            </p>
+                        </div>
+            </div>
+        </div>
+
+        <!-- Main Content: Appointments -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>My Appointments</h2>
+            </div>
+
+            <div class="table-wrap">
+                <% if (appointments.length===0) { %>
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h3 style="margin: 0; margin-bottom: 0.5rem; font-size: 1.25rem;">No Appointments Found</h3>
+                        <p style="margin: 0; margin-bottom: 1.5rem;">You haven't scheduled any appointments yet.</p>
+                        <a href="/#doctors" class="btn btn-primary">Book Now</a>
+                    </div>
+                    <% } else { %>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Date & Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% appointments.forEach(function(app) { %>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                                <div
+                                                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-main); display: flex; align-items: center; justify-content: center; color: var(--primary-color);">
+                                                    <i class="fas fa-user-md"></i>
+                                                </div>
+                                                <span style="font-weight: 500;">
+                                                    <%= app.doctor %>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 500;">
+                                                <%= app.date %>
+                                            </div>
+                                            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                                                <%= app.time %>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <%= app.problem || 'N/A' %>
+                                        </td>
+                                        <td>
+                                            <% let statusLower=(app.status || 'booked' ).toLowerCase(); %>
+                                                <% if (statusLower==='pending' ) { %>
+                                                    <span class="status-badge status-pending">Pending</span>
+                                                    <% } else if (statusLower==='booked' ) { %>
+                                                        <span class="status-badge"
+                                                            style="background-color: rgba(59, 130, 246, 0.15); color: #3b82f6;">Booked</span>
+                                                        <% } else { %>
+                                                            <span class="status-badge status-confirmed">
+                                                                <%= app.status %>
+                                                            </span>
+                                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <form action="/appointment/delete/<%= app._id %>" method="POST"
+                                                onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                                <button type="submit" class="btn-danger"
+                                                    style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: 6px; width: auto; background: var(--danger-color);">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                        <% } %>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Theme setup for profile toggle button
+        const setupThemeToggle = (toggleBtnId) => {
+            const toggleBtn = document.getElementById(toggleBtnId);
+            if (!toggleBtn) return;
+
+            toggleBtn.addEventListener('click', () => {
+                let theme = document.documentElement.getAttribute('data-theme');
+                let newTheme = theme === 'dark' ? 'light' : 'dark';
+
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateIcon(newTheme);
+            });
+        };
+
+        const updateIcon = (theme) => {
+            const icon = document.querySelector('#themeToggle i');
+            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        };
+
+        // Check local storage for theme
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateIcon(currentTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            updateIcon('dark');
+        }
+
+        setupThemeToggle('themeToggle');
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Well Spring Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2E86C1;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 1.25rem;
+            display: block;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+            font-family: inherit;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2E86C1;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.1);
+        }
+
+        .doctor-box {
+            background: #e8f4fd;
+            border: 2px solid #2E86C1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doctor-box .icon {
+            font-size: 1.75rem;
+        }
+
+        .doctor-box .doc-name {
+            font-weight: 700;
+            color: #2E86C1;
+            font-size: 1.05rem;
+        }
+
+        .doctor-box .doc-spec {
+            font-size: 0.82rem;
+            color: #555;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-btn {
+            padding: 10px;
+            text-align: center;
+            border: 1.5px solid #2E86C1;
+            border-radius: 8px;
+            cursor: pointer;
+            background: white;
+            color: #2E86C1;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .time-btn:hover {
+            background: #d0eaf8;
+        }
+
+        input[type="radio"]:checked+.time-btn {
+            background: #2E86C1;
+            color: white;
+        }
+
+        .btn-submit {
+            margin-top: 2rem;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2E86C1, #06b6d4);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 134, 193, 0.35);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.25rem;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: #2E86C1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-calendar-plus" style="color:#2E86C1;"></i> Book Appointment</h1>
+        <p class="subtitle">Fill in the details below to schedule your hospital visit</p>
+
+        <% if (messages && messages.length> 0) { %>
+            <div style="margin-bottom: 1.5rem;">
+                <% messages.forEach(msg=> { %>
+                    <div
+                        style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 1rem; border-radius: 8px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>
+                            <%= msg.text %>
+                        </span>
+                    </div>
+                    <% }) %>
+            </div>
+            <% } %>
+
+                <form method="POST" action="/appointment">
+
+                    <label>Patient Name</label>
+                    <input type="text" name="patient_name" placeholder="Enter your full name" required>
+
+                    <label>Contact Number</label>
+                    <input type="tel" name="contact_number" placeholder="Enter your phone number" required>
+
+                    <!-- Doctor Field -->
+                    <label>Doctor</label>
+                    <% if (doctor) { const doctorName=(typeof doctor==='object' ) ? doctor.name : doctor; const
+                        doctorSpec=(typeof doctor==='object' ) ? doctor.specialization : '' ; %>
+                        <div class="doctor-box">
+                            <span class="icon">👨‍⚕️</span>
+                            <div>
+                                <div class="doc-name">
+                                    <%= doctorName %>
+                                </div>
+                                <div class="doc-spec">
+                                    <%= doctorSpec || 'Selected Doctor' %>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="doctor_name" value="<%= doctorName %>">
+                        <% } else { %>
+                            <select name="doctor_name" required>
+                                <option value="">-- Choose Doctor --</option>
+                                <option value="Dr. Priya - Dermatologist">Dr. Priya - Dermatologist</option>
+                                <option value="Dr. Geetha - Cardiologist">Dr. Geetha - Cardiologist</option>
+                                <option value="Dr. Shyam - Neurologist">Dr. Shyam - Neurologist</option>
+                                <option value="Dr. Radha - Pulmonologist">Dr. Radha - Pulmonologist</option>
+                                <option value="Dr. Johnson - Gastroenterologist">Dr. Johnson - Gastroenterologist
+                                </option>
+                                <option value="Dr. Sindin - Nephrologist">Dr. Sindin - Nephrologist</option>
+                                <option value="Dr. Fathima - Endocrinologist">Dr. Fathima - Endocrinologist</option>
+                                <option value="Dr. Anudeep - General Physician">Dr. Anudeep - General Physician</option>
+                            </select>
+                            <% } %>
+
+                                <label>Date</label>
+                                <input type="date" name="date" min="<%= today %>" required>
+
+                                <label>Select Time Slot</label>
+                                <div class="time-grid">
+                                    <% const times=[ "09:00" ,"09:30","10:00","10:30","11:00","11:30", "13:00"
+                                        ,"13:30","14:00","14:30","15:00","15:30", "16:00" ,"16:30" ];
+                                        times.forEach(function(t, i){ %>
+                                        <input type="radio" name="time" value="<%= t %>" id="t<%= i %>" hidden required>
+                                        <label for="t<%= i %>" class="time-btn">
+                                            <%= t %>
+                                        </label>
+                                        <% }); %>
+                                </div>
+
+                                <label>Problem / Reason for Visit</label>
+                                <textarea name="problem" rows="4"
+                                    placeholder="Describe your symptoms or reason for the appointment"
+                                    required></textarea>
+
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-check-circle"></i> Confirm Appointment
+                                </button>
+                </form>
+
+                <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+</body>
+
+</html>

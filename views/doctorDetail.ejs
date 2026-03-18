@@ -1,0 +1,21 @@
+<h2>Dr. <%= doctor.name %></h2>
+
+<img src="/images/<%= doctor.image %>" width="200">
+
+<p><%= doctor.specialization %></p>
+<p><%= doctor.experience %></p>
+
+<h3>Book Appointment</h3>
+
+<form action="/book-appointment" method="POST">
+
+<input type="hidden" name="doctor" value="<%= doctor.name %>">
+
+<input type="date" name="date" required>
+<input type="time" name="time" required>
+
+<textarea name="problem" placeholder="Describe your problem"></textarea>
+
+<button type="submit">Book Appointment</button>
+
+</form>

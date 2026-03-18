@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Well Spring Hospital</title>
+    <link rel="icon" type="image/png" href="/images/imggg.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --input-bg: #f8fafc;
+            --input-border: #cbd5e1;
+            --input-focus: #3b82f6;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --admin-color: #334155;
+            --admin-hover: #1e293b;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-lg: 1rem;
+            --toggle-bg: #e2e8f0;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-surface: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --input-bg: #0f172a;
+            --input-border: #334155;
+            --input-focus: #60a5fa;
+            --primary-color: #2563eb;
+            --primary-hover: #3b82f6;
+            --admin-color: #0f172a;
+            --admin-hover: #020617;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            --toggle-bg: #334155;
+            --gradient-1: linear-gradient(135deg, #60a5fa, #22d3ee);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            position: relative;
+            padding: 2rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Actions */
+        .top-actions {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background-color: var(--toggle-bg);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s, color 0.3s;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        /* Container Layout */
+        .auth-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--input-border);
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+        }
+
+        /* Common Panel Styles */
+        .auth-panel {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-panel h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .auth-panel p.subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background-color: var(--bg-surface);
+        }
+
+        .input-group .toggle-password {
+            position: absolute;
+            right: 1rem;
+            left: auto;
+            cursor: pointer;
+            z-index: 10;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .input-group .toggle-password:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* User Panel */
+        .user-panel {
+            background-color: var(--bg-surface);
+        }
+
+        .user-panel .btn-submit {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .user-panel .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .register-prompt {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .register-prompt a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .register-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background-color: var(--bg-main);
+            border-left: 1px solid var(--input-border);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .admin-panel {
+                border-left: none;
+                border-top: 1px solid var(--input-border);
+            }
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        [data-theme="dark"] .admin-badge {
+            background: rgba(96, 165, 250, 0.15);
+        }
+
+        .admin-panel .btn-submit {
+            background-color: var(--admin-color);
+            color: white;
+        }
+
+        .admin-panel .btn-submit:hover {
+            background-color: var(--admin-hover);
+        }
+
+        .admin-panel .form-control:focus {
+            border-color: var(--text-secondary);
+            box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-actions">
+        <a href="/" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="auth-container">
+
+        <!-- User Login Panel -->
+        <div class="auth-panel user-panel">
+            <h2>Patient Login</h2>
+            <p class="subtitle">Welcome back! Please enter your details.</p>
+
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="u_login" id="u_login" class="form-control" placeholder="Username" autocomplete="new-password" value="" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="u_password" id="userPassword" class="form-control" placeholder="Password" autocomplete="new-password" value="" required>
+                        <i class="fas fa-eye toggle-password" id="toggleUserPassword"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="register-prompt">
+                <a href="/forgot-password" style="display: block; margin-bottom: 0.5rem;">Forgot Password?</a>
+                Don't have an account? <a href="/register">Create one now</a>
+            </div>
+        </div>
+
+
+        <!-- Admin Login Panel -->
+        <div class="auth-panel admin-panel">
+            <div class="admin-badge">Staff Portal</div>
+            <h2>Admin Login</h2>
+            <p class="subtitle">Secure access for hospital administrators.</p>
+
+            <form action="/admin/login" method="POST">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-id-badge"></i>
+                        <input type="text" name="a_login" id="a_login" class="form-control" placeholder="Admin Username" autocomplete="new-password" value="" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" name="a_password" id="adminPassword" class="form-control" placeholder="Security Key" autocomplete="new-password" value="" required>
+                        <i class="fas fa-eye toggle-password" id="toggleAdminPassword"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    Authorize Access <i class="fas fa-shield-alt"></i>
+                </button>
+            </form>
+
+            <div class="register-prompt">
+                <a href="/forgot-password">Forgot Security Key?</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const icon = themeToggleBtn.querySelector('i');
+
+        const updateIcon = (theme) => {
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        };
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        // Initialize theme
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateIcon(currentTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            updateIcon('dark');
+        }
+
+        // Toggle Password Visibility
+        const setupPasswordToggle = (toggleId, inputId) => {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(inputId);
+            
+            toggle.addEventListener('click', () => {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                toggle.classList.toggle('fa-eye');
+                toggle.classList.toggle('fa-eye-slash');
+            });
+        };
+
+        setupPasswordToggle('toggleUserPassword', 'userPassword');
+        setupPasswordToggle('toggleAdminPassword', 'adminPassword');
+
+        // Force clear fields on load to fight aggressive browser autofill
+        window.onload = () => {
+            setTimeout(() => {
+                document.querySelectorAll('input').forEach(input => {
+                    if (input.type !== 'submit') input.value = '';
+                });
+            }, 10);
+        };
+    </script>
+</body>
+
+</html>

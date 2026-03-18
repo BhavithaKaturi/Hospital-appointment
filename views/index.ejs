@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Well Spring Hospital | Premium Care</title>
+    <link rel="icon" type="image/png" href="/images/imggg.png">
+    <script src="/js/script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.75rem;
+            --radius-lg: 1.25rem;
+            --radius-full: 9999px;
+            --nav-height: 80px;
+            --overlay: rgba(255, 255, 255, 0.85);
+
+            /* Gradient text */
+            --gradient-1: linear-gradient(135deg, #3b82f6, #06b6d4);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-surface-alt: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-color: #60a5fa;
+            --primary-hover: #3b82f6;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            --overlay: rgba(15, 23, 42, 0.85);
+            --gradient-1: linear-gradient(135deg, #60a5fa, #22d3ee);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .text-gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-surface-alt);
+            border-color: var(--text-secondary);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background-color: var(--overlay);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            z-index: 1000;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a.nav-item {
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a.nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.nav-item:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.nav-item:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-left: 1px solid var(--border-color);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s, background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--bg-surface-alt);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+            background-color: var(--border-color);
+            transform: rotate(15deg);
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-inline: auto;
+        }
+
+        /* Home Section */
+        #home {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding-top: calc(var(--nav-height) + 2rem);
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .lang-toggle:hover {
+            background-color: var(--bg-surface-alt);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: -1;
+            top: 10%;
+            right: -10%;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #06b6d4;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: -1;
+            bottom: -10%;
+            left: -10%;
+            pointer-events: none;
+        }
+
+        .home-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            z-index: 1;
+        }
+
+        .home-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-image .img-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .home-image img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .home-image .img-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: -3rem;
+            background-color: var(--bg-surface);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .experience-badge h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .experience-badge p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--bg-surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 1.75rem;
+            background-color: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Stats Section */
+        #stats {
+            background: var(--gradient-1);
+            overflow: hidden;
+            padding: 4rem 5%;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--bg-main);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .service-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-img-container img {
+            transform: scale(1.05);
+        }
+
+        .service-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        [data-theme="dark"] .service-icon-badge {
+            background: rgba(96, 165, 250, 0.15);
+        }
+
+        /* Doctors Section */
+        .doctors-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 1rem 3rem;
+            scroll-snap-type: x mandatory;
+            margin-inline: -1rem;
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .doctors-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .doctors-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .doctor-card {
+            min-width: 320px;
+            max-width: 320px;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            scroll-snap-align: start;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            background-color: var(--bg-surface-alt);
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-info h3 {
+            margin-bottom: 0.25rem;
+            font-size: 1.25rem;
+        }
+
+        .doctor-info p {
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--bg-surface);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-info-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background-color: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background-color: var(--bg-surface-alt);
+        }
+
+        .contact-card .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        [data-theme="dark"] .contact-card .icon-box {
+            background: rgba(96, 165, 250, 0.15);
+        }
+
+        .contact-card h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background-color: var(--bg-main);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            background-color: var(--bg-main);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-surface-alt);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+
+            #home,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .home-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Consider implementing full mobile menu here */
+            header {
+                justify-content: space-between;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--text-primary);
+            }
+
+            /* Simple auth icons for mobile */
+            .auth-buttons-mobile {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+
+            .mobile-menu-btn,
+            .auth-buttons-mobile {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 6rem 5% 4rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .experience-badge {
+                left: 1rem;
+                bottom: 1rem;
+                padding: 1rem;
+            }
+
+            .experience-badge h3 {
+                font-size: 1.75rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-hospital-user"></i> <span>Well Spring</span>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="navbar nav-links">
+            <a href="#home" class="nav-item" data-i18n="nav_home">Home</a>
+            <a href="#about" class="nav-item" data-i18n="nav_about">About Us</a>
+            <a href="#services" class="nav-item" data-i18n="nav_services">Services</a>
+            <a href="#doctors" class="nav-item" data-i18n="nav_doctors">Our Doctors</a>
+            <a href="#contact" class="nav-item" data-i18n="nav_contact">Contact</a>
+
+            <div class="auth-buttons">
+                <button class="lang-toggle" id="langToggle" aria-label="Toggle Language">
+                    <i class="fas fa-language"></i> <span id="langText">EN</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <% if (user) { %>
+                    <a href="/profile" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Profile</a>
+                    <% } else { %>
+                        <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Log in</a>
+                        <% } %>
+            </div>
+        </nav>
+
+        <!-- Mobile Nav (Icons) -->
+        <div class="auth-buttons-mobile">
+            <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <% if (user) { %>
+                <a href="/profile"><i class="fas fa-user-circle"
+                        style="font-size: 1.5rem; color: var(--primary-color);"></i></a>
+                <% } else { %>
+                    <a href="/login"><i class="fas fa-sign-in-alt"
+                            style="font-size: 1.5rem; color: var(--primary-color);"></i></a>
+                    <a href="/login"><i class="fas fa-sign-in-alt"
+                            style="font-size: 1.5rem; color: var(--primary-color);"></i></a>
+                    <% } %>
+                        <button class="lang-toggle" id="langToggleMobile" style="border:none; padding:0;">
+                            <i class="fas fa-language" style="font-size: 1.5rem; color: var(--text-secondary);"></i>
+                        </button>
+        </div>
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="home-text">
+            <h1 data-i18n="hero_title">Transforming Care for <br><span class="text-gradient">Your Wellbeing</span></h1>
+            <p data-i18n="hero_desc">
+                Experience world-class healthcare with our dedicated team of experts.
+                We combine advanced medical technology with compassionate care to ensure your fast and healthy recovery.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <a href="#doctors" class="btn btn-primary" data-i18n="btn_book">
+                    Book Appointment <i class="fas fa-arrow-right" style="font-size: 0.8em; margin-left: 0.25rem;"></i>
+                </a>
+                <a href="#about" class="btn btn-secondary" data-i18n="btn_learn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="home-image">
+            <div class="img-wrapper">
+                <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Modern Hospital Facility">
+            </div>
+            <div class="experience-badge">
+                <h3 data-i18n="badge_years">15+</h3>
+                <p data-i18n="badge_text">Years Excellence</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="text-gradient" data-i18n="about_title">Why Choose Well Spring</h2>
+            <p data-i18n="about_desc">We are a leading healthcare provider dedicated to clinical excellence, patient
+                safety, and compassionate
+                care.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Hospital Building">
+            </div>
+
+            <div class="about-content">
+                <h3 style="font-size: 2rem; margin-bottom: 1.25rem;" data-i18n="about_h3">Committed to Your Health and
+                    Happiness</h3>
+                <p data-i18n="about_p">
+                    At Well Spring Hospital, our mission is to improve the health of our community by providing
+                    exceptional, personalized health care in a safe and supportive environment. Our core values reflect
+                    our dedication to patients.
+                </p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;" data-i18n="feat1_title">Expert Specialists</h4>
+                            <p style="margin: 0; font-size: 0.95rem;" data-i18n="feat1_desc">Our team includes
+                                internationally trained and
+                                board-certified doctors.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;" data-i18n="feat2_title">Modern Technology</h4>
+                            <p style="margin: 0; font-size: 0.95rem;" data-i18n="feat2_desc">Equipped with the latest
+                                state-of-the-art
+                                diagnostic and surgical equipment.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-ambulance"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;" data-i18n="feat3_title">24/7 Emergency Care</h4>
+                            <p style="margin: 0; font-size: 0.95rem;" data-i18n="feat3_desc">Rapid response emergency
+                                services ready to handle
+                                trauma and critical situations round the clock.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STATS SECTION -->
+    <section id="stats" style="padding: 4rem 5%;">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>8,500+</h3>
+                <p data-i18n="stat1">Happy Patients</p>
+            </div>
+            <div class="stat-item">
+                <h3>45+</h3>
+                <p data-i18n="stat2">Expert Doctors</p>
+            </div>
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p data-i18n="stat3">Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p data-i18n="stat4">Hospital Rooms</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="section-header">
+            <h2 class="text-gradient" data-i18n="srv_title">Our Medical Services</h2>
+            <p data-i18n="srv_desc">Comprehensive healthcare solutions tailored to meet the needs of our patients with
+                cutting-edge medical technology.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Cardiology Patient Care">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-heartbeat"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv1_t">Cardiology</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv1_d">Expert heart care including diagnostics, surgery, and rehabilitation.</p>
+                    <a href="/service/cardiology"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Dental Care">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-tooth"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv2_t">Dental Care</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv2_d">Complete dental services from routine checkups to advanced surgery.</p>
+                    <a href="/service/dental-care"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Radiology Scans">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-x-ray"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv3_t">Radiology</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv3_d">State-of-the-art imaging services including MRI, CT, and X-Rays.</p>
+                    <a href="/service/radiology"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Eye Care Exams">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-eye"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv4_t">Eye Care</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv4_d">Advanced ophthalmology services for comprehensive vision health.</p>
+                    <a href="/service/eye-care"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://shifaahospital.org/wp-content/uploads/2024/09/pediatrics-1551247647.jpg"
+                        alt="Pediatrics Clinic">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-baby"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv5_t">Pediatrics</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv5_d">Specialized compassionate medical care for infants and children.</p>
+                    <a href="/service/pediatrics"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Neurology">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon-badge"><i class="fas fa-brain"></i></div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem;" data-i18n="srv6_t">Neurology</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-secondary); flex-grow: 1;"
+                        data-i18n="srv6_d">Diagnosis and treatment of complex disorders of the nervous system.</p>
+                    <a href="/service/neurology"
+                        style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;"
+                        data-i18n="btn_learn_more">Learn More <i class="fas fa-arrow-right"
+                            style="margin-left: 0.25rem;"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors">
+        <div class="ambient-glow-2"></div>
+        <div class="section-header">
+            <h2 class="text-gradient" data-i18n="doc_title">Meet Our Specialists</h2>
+            <p data-i18n="doc_desc">Our renowned doctors bring decades of experience and unparalleled expertise to
+                ensure you receive the
+                absolute best medical care possible.</p>
+        </div>
+
+        <div class="doctors-scroll" id="doctorsScroll">
+            <!-- EJS Loop Starts Here -->
+            <% doctors.forEach(function(doctor) { %>
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <% if (doctor.image) { %>
+                            <img src="<%= doctor.image %>" alt="<%= doctor.name %>" loading="lazy">
+                            <% } else { %>
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                    alt="Default Doctor" loading="lazy">
+                                <% } %>
+                    </div>
+
+                    <div class="doctor-info">
+                        <h3>
+                            <%= doctor.name %>
+                        </h3>
+                        <p>
+                            <%= doctor.specialization %>
+                        </p>
+
+                        <% if (user) { %>
+                            <a href="/book/<%= doctor.id %>" class="btn btn-primary" style="width: 100%;">
+                                Book Appointment
+                            </a>
+                            <% } else { %>
+                                <a href="/login" class="btn btn-secondary" style="width: 100%;">
+                                    Login to Book
+                                </a>
+                                <% } %>
+                    </div>
+                </div>
+                <% }) %>
+                    <!-- EJS Loop Ends Here -->
+        </div>
+
+        <!-- Optional Slider Controls (Visual Hint) -->
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+            <button class="btn btn-secondary" style="border-radius: 50%; width: 48px; height: 48px; padding: 0;"
+                onclick="document.getElementById('doctorsScroll').scrollBy({left: -340, behavior: 'smooth'})">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="btn btn-secondary" style="border-radius: 50%; width: 48px; height: 48px; padding: 0;"
+                onclick="document.getElementById('doctorsScroll').scrollBy({left: 340, behavior: 'smooth'})">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="text-gradient" data-i18n="contact_title">Get In Touch</h2>
+            <p data-i18n="contact_desc">Have questions about our medical services? Need to schedule an appointment? Our
+                dedicated team is ready
+                and waiting to assist you.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info-wrapper">
+
+                <div class="contact-card">
+                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4 data-i18n="contact_loc_title">Location</h4>
+                        <p style="margin: 0; font-size: 0.95rem;" data-i18n="contact_loc_desc">Well Spring District,
+                            Hyderabad, Telangana, India</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <h4 data-i18n="contact_phone_title">Emergency Phone</h4>
+                        <p style="margin: 0; font-size: 0.95rem; font-weight: 500;" data-i18n="contact_phone_desc">+91
+                            7337320992</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4 data-i18n="contact_email_title">Email Support</h4>
+                        <p style="margin: 0; font-size: 0.95rem;" data-i18n="contact_email_desc">
+                            care@wellspringhospital.com</p>
+                    </div>
+                </div>
+
+                <!-- Optional: Small embedded map or graphic -->
+                <div
+                    style="width: 100%; height: 200px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); margin-top: 1rem;">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Map Location" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.75rem;" data-i18n="form_title">Send a Message</h3>
+                <p style="margin-bottom: 2rem; font-size: 0.95rem;" data-i18n="form_desc">We typically reply within 2
+                    hours during business
+                    operations.</p>
+
+                <form action="/contact" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="user_name" class="form-control" placeholder="Your Full Name" required
+                            data-i18n-placeholder="form_name_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="user_email" class="form-control" placeholder="Your Email Address"
+                            required data-i18n-placeholder="form_email_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" class="form-control" placeholder="How can we assist you today?"
+                            required data-i18n-placeholder="form_message_placeholder"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;"
+                        data-i18n="form_submit">
+                        Submit Inquiry <i class="fas fa-paper-plane" style="margin-left: 0.5rem;"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-hospital-user"></i> Well Spring Hospital
+            </div>
+            <p style="max-width: 500px; margin: 0 auto; font-size: 0.9rem;" data-i18n="footer_desc">
+                Dedicated to providing world-class medical facilities and compassionate care to our community.
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary);" data-i18n="footer_copy">
+                &copy; 2026 Well Spring Hospital. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme setup for multiple toggle buttons (desktop + mobile)
+        const setupThemeToggle = (toggleBtnId) => {
+            const toggleBtn = document.getElementById(toggleBtnId);
+            if (!toggleBtn) return;
+
+            const themeIcon = toggleBtn.querySelector('i');
+
+            toggleBtn.addEventListener('click', () => {
+                let theme = document.documentElement.getAttribute('data-theme');
+                let newTheme = theme === 'dark' ? 'light' : 'dark';
+
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateAllIcons(newTheme);
+            });
+        };
+
+        const updateAllIcons = (theme) => {
+            const desktopIcon = document.querySelector('#themeToggle i');
+            const mobileIcon = document.querySelector('#themeToggleMobile i');
+
+            const className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            if (desktopIcon) desktopIcon.className = className;
+            if (mobileIcon) mobileIcon.className = className;
+        };
+
+        // Check local storage for theme
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateAllIcons(currentTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            updateAllIcons('dark');
+        }
+
+        setupThemeToggle('themeToggle');
+        setupThemeToggle('themeToggleMobile');
+
+        // Language specific translations object mapping
+        const translations = {
+            en: {
+                nav_home: "Home", nav_about: "About Us", nav_services: "Services", nav_doctors: "Our Doctors", nav_contact: "Contact",
+                hero_title: "Transforming Care for <br><span class=\"text-gradient\">Your Wellbeing</span>",
+                hero_desc: "Experience world-class healthcare with our dedicated team of experts. We combine advanced medical technology with compassionate care to ensure your fast and healthy recovery.",
+                btn_book: "Book Appointment <i class=\"fas fa-arrow-right\" style=\"font-size: 0.8em; margin-left: 0.25rem;\"></i>",
+                btn_learn: "Learn More",
+                badge_years: "15+", badge_text: "Years Excellence",
+                about_title: "Why Choose Well Spring",
+                about_desc: "We are a leading healthcare provider dedicated to clinical excellence, patient safety, and compassionate care.",
+                about_h3: "Committed to Your Health and Happiness",
+                about_p: "At Well Spring Hospital, our mission is to improve the health of our community by providing exceptional, personalized health care in a safe and supportive environment. Our core values reflect our dedication to patients.",
+                feat1_title: "Expert Specialists", feat1_desc: "Our team includes internationally trained and board-certified doctors.",
+                feat2_title: "Modern Technology", feat2_desc: "Equipped with the latest state-of-the-art diagnostic and surgical equipment.",
+                feat3_title: "24/7 Emergency Care", feat3_desc: "Rapid response emergency services ready to handle trauma and critical situations round the clock.",
+                stat1: "Happy Patients", stat2: "Expert Doctors", stat3: "Years Experience", stat4: "Hospital Rooms",
+                srv_title: "Our Medical Services",
+                srv_desc: "Comprehensive healthcare solutions tailored to meet the needs of our patients with cutting-edge medical technology.",
+                srv1_t: "Cardiology", srv1_d: "Expert heart care including diagnostics, surgery, and rehabilitation.",
+                srv2_t: "Dental Care", srv2_d: "Complete dental services from routine checkups to advanced surgery.",
+                srv3_t: "Radiology", srv3_d: "State-of-the-art imaging services including MRI, CT, and X-Rays.",
+                srv4_t: "Eye Care", srv4_d: "Advanced ophthalmology services for comprehensive vision health.",
+                srv5_t: "Pediatrics", srv5_d: "Specialized compassionate medical care for infants and children.",
+                srv6_t: "Neurology", srv6_d: "Diagnosis and treatment of complex disorders of the nervous system.",
+                btn_learn_more: "Learn More <i class=\"fas fa-arrow-right\"></i>",
+                doc_title: "Meet Our Specialists", doc_desc: "Our renowned doctors bring decades of experience and unparalleled expertise to ensure you receive the absolute best medical care possible.",
+                contact_title: "Get In Touch",
+                contact_desc: "Have questions about our medical services? Need to schedule an appointment? Our dedicated team is ready and waiting to assist you.",
+                contact_loc_title: "Location",
+                contact_loc_desc: "Well Spring District, Hyderabad, Telangana, India",
+                contact_phone_title: "Emergency Phone",
+                contact_phone_desc: "+91 7337320992",
+                contact_email_title: "Email Support",
+                contact_email_desc: "care@wellspringhospital.com",
+                form_title: "Send a Message",
+                form_desc: "We typically reply within 2 hours during business operations.",
+                form_name_placeholder: "Your Full Name",
+                form_email_placeholder: "Your Email Address",
+                form_message_placeholder: "How can we assist you today?",
+                form_submit: "Submit Inquiry <i class=\"fas fa-paper-plane\" style=\"margin-left: 0.5rem;\"></i>",
+                footer_desc: "Dedicated to providing world-class medical facilities and compassionate care to our community.",
+                footer_copy: "&copy; 2026 Well Spring Hospital. All rights reserved."
+            },
+            te: {
+                nav_home: "హోమ్", nav_about: "మా గురించి", nav_services: "సేవలు", nav_doctors: "మా వైద్యులు", nav_contact: "సంప్రదించండి",
+                hero_title: "మీ శ్రేయస్సు కోసం <br><span class=\"text-gradient\">సంరక్షణను మార్చడం</span>",
+                hero_desc: "మా నిపుణుల బృందంతో ప్రపంచ స్థాయి ఆరోగ్య సంరక్షణను అనుభవించండి. మీ వేగవంతమైన మరియు ఆరోగ్యకరమైన కోలుకోవడానికి మేము దయతో కూడిన సంరక్షణతో అధునాతన వైద్య సాంకేతికతను మిళితం చేస్తాము.",
+                btn_book: "అపాయింట్‌మెంట్ బుక్ చేయండి <i class=\"fas fa-arrow-right\" style=\"font-size: 0.8em; margin-left: 0.25rem;\"></i>",
+                btn_learn: "ఇంకా తెలుసుకోండి",
+                badge_years: "15+", badge_text: "సంవత్సరాల ప్రతిభ",
+                about_title: "వెల్ స్ప్రింగ్ ఎందుకు ఎంచుకోవాలి",
+                about_desc: "మేము క్లినికల్ ఎక్సలెన్స్, పేషెంట్ సేఫ్టీ మరియు కారుణ్య సంరక్షణకు అంకితమైన ప్రముఖ హెల్త్‌కేర్ ప్రొవైడర్.",
+                about_h3: "మీ ఆరోగ్యం మరియు ఆనందానికి కట్టుబడి ఉన్నాము",
+                about_p: "వెల్ స్ప్రింగ్ హాస్పిటల్‌లో, సురక్షితమైన మరియు సహాయక వాతావరణంలో అసాధారణమైన, వ్యక్తిగతీకరించిన ఆరోగ్య సంరక్షణను అందించడం ద్వారా మా సంఘం ఆరోగ్యాన్ని మెరుగుపరచడమే మా లక్ష్యం.",
+                feat1_title: "నిపుణులైన నిపుణులు", feat1_desc: "మా బృందంలో అంతర్జాతీయంగా శిక్షణ పొందిన మరియు బోర్డ్-సర్టిఫైడ్ వైద్యులు ఉన్నారు.",
+                feat2_title: "ఆధునిక సాంకేతికత", feat2_desc: "సరికొత్త అత్యాధునిక రోగనిర్ధారణ మరియు శస్త్రచికిత్స పరికరాలతో అమర్చబడింది.",
+                feat3_title: "24/7 అత్యవసర సంరక్షణ", feat3_desc: "గాయం మరియు క్లిష్ట పరిస్థితులను రౌండ్-ది-క్లాక్ నిర్వహించడానికి సిద్ధంగా ఉన్న వేగవంతమైన ప్రతిస్పందన అత్యవసర సేవలు.",
+                stat1: "సంతోషంగా ఉన్న రోగులు", stat2: "నిపుణులైన వైద్యులు", stat3: "సంవత్సరాల అనుభవం", stat4: "ఆసుపత్రి గదులు",
+                srv_title: "మా వైద్య సేవలు",
+                srv_desc: "అత్యాధునిక వైద్య సాంకేతికతతో మా రోగుల అవసరాలను తీర్చడానికి తగినట్లుగా సమగ్ర ఆరోగ్య సంరక్షణ పరిష్కారాలు.",
+                srv1_t: "కార్డియాలజీ", srv1_d: "రోగనిర్ధారణ, శస్త్రచికిత్స మరియు పునరావాసంతో సహా నిపుణులైన గుండె సంరక్షణ.",
+                srv2_t: "దంత సంరక్షణ", srv2_d: "రొటీన్ చెకప్‌ల నుండి అడ్వాన్స్‌డ్ సర్జరీ వరకు దంత సేవలు.",
+                srv3_t: "రేడియాలజీ", srv3_d: "MRI, CT మరియు X-కిరణాలతో సహా అత్యాధునిక ఇమేజింగ్ సేవలు.",
+                srv4_t: "కంటి సంరక్షణ", srv4_d: "సమగ్ర దృష్టి ఆరోగ్యం కోసం అధునాతన నేత్ర విజ్ఞాన సేవలు.",
+                srv5_t: "పీడియాట్రిక్స్", srv5_d: "శిశువులు మరియు పిల్లలకు ప్రత్యేకమైన కారుణ్య వైద్య సంరక్షణ.",
+                srv6_t: "న్యూరాలజీ", srv6_d: "నాడీ వ్యవస్థ యొక్క సంక్లిష్ట రుగ్మతల నిర్ధారణ మరియు చికిత్స.",
+                btn_learn_more: "ఇంకా తెలుసుకోండి <i class=\"fas fa-arrow-right\"></i>",
+                doc_title: "మా నిపుణులను కలవండి", doc_desc: "మీరు సాధ్యమైనంత ఉత్తమమైన వైద్య సంరక్షణను పొందేలా చూసుకోవడానికి మా ప్రఖ్యాత వైద్యులు దశాబ్దాల అనుభవాన్ని మరియు అసమానమైన నైపుణ్యాన్ని అందిస్తారు.",
+                contact_title: "సంప్రదించండి",
+                contact_desc: "మా వైద్య సేవలకు సంబంధించి ఏమైనా ప్రశ్నలు ఉన్నాయా? అపాయింట్‌మెంట్ షెడ్యూల్ చేయాలా? మా అంకితమైన బృందం మీకు సహాయం చేయడానికి సిద్ధంగా ఉంది.",
+                contact_loc_title: "స్థానం",
+                contact_loc_desc: "వెల్ స్ప్రింగ్ జిల్లా, హైదరాబాద్, తెలంగాణ, భారతదేశం",
+                contact_phone_title: "అత్యవసర ఫోన్",
+                contact_phone_desc: "+91 7337320992",
+                contact_email_title: "ఇమెయిల్ మద్దతు",
+                contact_email_desc: "care@wellspringhospital.com",
+                form_title: "సందేశం పంపండి",
+                form_desc: "వ్యాపార కార్యకలాపాల సమయంలో మేము సాధారణంగా 2 గంటలలోపు ప్రత్యుత్తరం ఇస్తాము.",
+                form_name_placeholder: "మీ పూర్తి పేరు",
+                form_email_placeholder: "మీ ఇమెయిల్ చిరునామా",
+                form_message_placeholder: "ఈరోజు మేము మీకు ఎలా సహాయం చేయగలం?",
+                form_submit: "విచారణను సమర్పించండి <i class=\"fas fa-paper-plane\" style=\"margin-left: 0.5rem;\"></i>",
+                footer_desc: "మా సంఘానికి ప్రపంచ స్థాయి వైద్య సౌకర్యాలు మరియు కారుణ్య సంరక్షణను అందించడానికి అంకితం చేయబడింది.",
+                footer_copy: "&copy; 2026 వెల్ స్ప్రింగ్ హాస్పిటల్. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి."
+            }
+        };
+
+        // Initialize Lang toggle
+        const langToggleBtn = document.getElementById('langToggle');
+        const langToggleMobile = document.getElementById('langToggleMobile');
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+
+            // Update button text if on desktop
+            const langTextElement = document.getElementById('langText');
+            if (langTextElement) langTextElement.innerText = lang.toUpperCase();
+
+            // Target all elements with data-i18n attribute
+            const translableElements = document.querySelectorAll('[data-i18n]');
+
+            translableElements.forEach((el) => {
+                const translationKey = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][translationKey]) {
+                    el.innerHTML = translations[lang][translationKey];
+                }
+            });
+
+            // Handle placeholders
+            const placeholderElements = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholderElements.forEach((el) => {
+                const translationKey = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][translationKey]) {
+                    el.setAttribute('placeholder', translations[lang][translationKey]);
+                }
+            });
+        }
+
+        // Call once on page load
+        setLanguage(currentLang);
+
+        // Event listeners
+        const toggleLanguageTrigger = () => {
+            let newLang = currentLang === 'en' ? 'te' : 'en';
+            setLanguage(newLang);
+        };
+
+        if (langToggleBtn) langToggleBtn.addEventListener('click', toggleLanguageTrigger);
+        if (langToggleMobile) langToggleMobile.addEventListener('click', toggleLanguageTrigger);
+
+        // Existing AI Chat function logic
+        function sendMessage() {
+            const input = document.getElementById("user-input");
+            if (!input) return;
+            const message = input.value;
+
+            if (!message.trim()) return;
+
+            const chatBox = document.getElementById("chat-box");
+            if (chatBox) chatBox.innerHTML += `<p><b>You:</b> ${message}</p>`;
+
+            fetch("/ai-chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: message })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (chatBox) {
+                        chatBox.innerHTML += `<p><b>AI Doctor:</b> ${data.response}</p>`;
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                    }
+                });
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+
+</html>

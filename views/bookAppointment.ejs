@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Appointment</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:30px;
+width:400px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2E86C1;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Book Appointment</h2>
+<p>Doctor: <%= doctor %></p>
+<form action="/appointment" method="POST">
+    
+<input type="text" name="userName" placeholder="Your Name" required>
+
+<input type="text" name="doctor" value="<%= doctor %>" readonly>
+
+<input type="date" name="date" required>
+
+<input type="time" name="time" required>
+
+<textarea name="problem" placeholder="Describe your problem"></textarea>
+
+<button type="submit">Confirm Appointment</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

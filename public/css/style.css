@@ -1,0 +1,609 @@
+body{
+    margin:0;
+    padding: 0;
+    width: 100%;
+    font-family:Arial;
+    background:#f4f6f7;
+    padding-top:70px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+/* Doctors */
+.doctors-section {
+    padding: 60px;
+    text-align: center;
+}
+
+.doctor-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.doctor-card {
+    width: 250px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.book-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #2E86C1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+/* AI Chat */
+.ai-section {
+    padding: 60px;
+    background: #f4f6f7;
+    text-align: center;
+}
+
+.chat-container {
+    width: 60%;
+    margin: auto;
+}
+
+.chat-box {
+    height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.chat-input button {
+    padding: 10px 20px;
+    background: #28B463;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Contact */
+.contact-section {
+    padding: 60px;
+    text-align: center;
+}
+
+.contact-form {
+    width: 50%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border-radius: 6px;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.header{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    background:linear-gradient(90deg, #1a75ff, #3399ff);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 50px;
+    z-index:1000;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Logo */
+.logo{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2E86C1;
+    padding: 15px 40px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* NAVBAR LINK CONTAINER (NO LI VERSION) */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* ALL NAVBAR LINKS */
+.nav-links a {
+    color: white !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT (MOVING + GLOW) */
+.nav-links a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+}
+
+/* LOGIN BUTTON (BEFORE LOGIN) */
+.nav-links .login-btn {
+    background: transparent !important;
+    border: 2px solid white !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+/* LOGIN HOVER */
+.nav-links .login-btn:hover {
+    background: white !important;
+    color: #2E86C1 !important;
+}
+
+/* PROFILE ICON (AFTER LOGIN) */
+.nav-links .profile-icon {
+    background: transparent !important;
+    color: white !important;
+    font-size: 22px;
+    padding: 6px 10px;
+    border-radius: 50%;
+}
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* PROFILE HOVER */
+.nav-links .profile-icon:hover {
+    transform: scale(1.1);
+}
+
+
+/* LOGIN BUTTON - SAME COLOR BEFORE LOGIN */
+.login-btn {
+    background: transparent;   /* removes white box */
+    color: white;
+    border: 2px solid white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* LOGIN HOVER */
+.login-btn:hover {
+    background: white;
+    color: #2b7cd3; /* your navbar blue */
+}
+
+/* PROFILE ICON - AFTER LOGIN (MATCH NAVBAR) */
+.profile-icon {
+    color: white;
+    font-size: 22px;
+    margin-left: 15px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* PROFILE HOVER */
+.profile-icon:hover {
+    transform: scale(1.1);
+    color: #e6f2ff;
+}
+
+
+
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+section{
+    padding:50px;
+    scroll-margin-top: 80px; 
+}
+
+.home-section{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 5%; /* Reduced from maybe 100px or more */
+    min-height: 70vh;
+}
+
+/* BACKGROUND IMAGE WITH BLUR */
+.bg-blur{
+    position:absolute;
+    inset:0;
+    background:url("https://st4.depositphotos.com/2065849/22871/i/450/depositphotos_228714268-stock-photo-medical-equipment-background-group-health.jpg") center/cover no-repeat;
+    filter: blur(2px);
+    transform: scale(1.1); /* prevents edge blur cut */
+    z-index:1;
+}
+
+/* FOREGROUND CONTENT */
+.home-content{
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.9); /* same white look */
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:100px 100px;
+}
+
+.home-section .home-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.home-section .text-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px; /* Reduce space below heading */
+}
+
+.home-section .text-content p {
+    margin-bottom: 20px; /* Reduce spacing below paragraph */
+}
+
+.home-section .image-content {
+    max-width: 400px;
+}
+
+/* Optional: make the circle image slightly smaller to save vertical space */
+.home-section .image-content .circle {
+    width: 300px;
+    height: 300px;
+}
+
+/* BUTTON */
+.btn{
+    padding:12px 28px;
+    background:#1a75ff;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+}
+
+/* IMAGE CIRCLE */
+.circle{
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    background:#1a75ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.circle img{
+    width:90%;
+    height:90%;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+
+
+.about-section {
+    padding: 80px 5%;
+    background: #f4f9ff;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+/* LEFT */
+.about-left {
+    flex: 1;
+    position: relative;
+}
+
+.about-left img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.experience-card {
+    position: absolute;
+    bottom: -20px;
+    left: 30px;
+    background: #007bff;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,123,255,0.4);
+}
+
+.experience-card h3 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* RIGHT */
+.about-right {
+    flex: 1;
+}
+
+.about-right h2 {
+    font-size: 34px;
+    color: #1e3a5f;
+}
+
+.line {
+    width: 70px;
+    height: 4px;
+    background: #007bff;
+    margin: 15px 0 25px 0;
+    border-radius: 5px;
+}
+
+.about-right p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.feature i {
+    font-size: 22px;
+    color: #007bff;
+    margin-top: 5px;
+}
+
+.feature h4 {
+    margin-bottom: 5px;
+    color: #1e3a5f;
+}
+
+.feature p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px) {
+    .about-container {
+        flex-direction: column;
+    }
+
+    .experience-card {
+        left: 20px;
+    }
+}
+.feature-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px);
+}
+
+.feature-box i {
+    font-size: 30px;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.feature-box h4 {
+    margin-bottom: 8px;
+    color: #1e3a5f;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .about-wrapper {
+        flex-direction: column;
+    }
+}
+.doctor-horizontal-scroll{
+    display:flex;
+    gap:25px;
+    overflow-x:auto;        /* horizontal scroll */
+    overflow-y:hidden;     /* no vertical scroll */
+    padding:20px 10px;
+    scroll-behavior:smooth;
+}
+
+/* scrollbar */
+.doctor-horizontal-scroll::-webkit-scrollbar{
+    height:8px;
+}
+
+.doctor-horizontal-scroll::-webkit-scrollbar-thumb{
+    background:#1a75ff;
+    border-radius:10px;
+}
+
+.doctor-card{
+    min-width:260px;        /* IMPORTANT for scrolling */
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    width: 250px;
+    text-align:center;
+    box-shadow:0 8px 15px rgba(0,0,0,0.1);
+    flex-shrink:0;
+}
+.doctor-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;   /* 🔥 important */
+}
+.doctor-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+
+
+html{
+    scroll-behavior: smooth;
+}
+.contact {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#contact-form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+#contact-form button {
+    padding: 12px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#contact-form button:hover {
+    background-color: #005ecb;
+}
+
+
+footer{
+    background:#1a75ff;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+/* ===== FORCE NAVBAR LOGIN COLOR FIX ===== */
+.nav-links a.login-btn {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    padding: 8px 18px !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Hover */
+.nav-links a.login-btn:hover {
+    background: #ffffff !important;
+    color: #2E86C1 !important;
+}
+
+/* Remove white circle from profile icon */
+.nav-links a.profile-icon {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 22px !important;
+}
