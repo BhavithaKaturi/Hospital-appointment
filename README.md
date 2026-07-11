@@ -24,5 +24,4 @@ This project is a web application for managing hospital appointments.
 3. Open browser:
    http://localhost:3000
 
-## 👩‍💻 Author
-Bhavitha
+
